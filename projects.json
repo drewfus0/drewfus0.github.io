@@ -2,21 +2,36 @@
   {
     "name": "CarRemoteESP",
     "description": "Telematics and remote lock/unlock unit for a 2011 Honda CR-Z on an ESP32-S3 with a 4G modem and GPS. Reports position, cabin temperature and battery to Firebase, with a web app that shows it on a map and sends signed commands.",
-    "tags": ["ESP32", "4G / GNSS", "Firebase", "Web app"],
+    "tags": [
+      "ESP32",
+      "4G / GNSS",
+      "Firebase",
+      "Web app"
+    ],
     "github": "https://github.com/drewfus0/CarRemoteESP",
     "webapp": "https://carremote-crz.web.app"
   },
   {
     "name": "Garage Door Controller v2",
     "description": "Clean-slate rebuild of an ESP8266 garage door controller with Firebase Auth, HMAC-secured local LAN control, verified OTA updates, a TypeScript PWA and an Android app with Android Auto support.",
-    "tags": ["ESP8266", "Firebase", "PWA", "Android"],
+    "tags": [
+      "ESP8266",
+      "Firebase",
+      "PWA",
+      "Android"
+    ],
     "github": "https://github.com/drewfus0/garagedoorv2",
     "webapp": "https://rainbowgarage-v2.web.app"
   },
   {
     "name": "Valheim Server Web Manager",
     "description": "Self-hosted web control panel for a Valheim dedicated server on Linux: start/stop with crash recovery, world backups, player and boss-progress tracking, Playit.gg tunnel detection and multi-user accounts.",
-    "tags": ["Python", "FastAPI", "HTMX", "Self-hosted"],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "HTMX",
+      "Self-hosted"
+    ],
     "github": "https://github.com/drewfus0/Valheim-dedicated-server",
     "webapp": "https://valheim2.drewster.org/"
   },
@@ -30,7 +45,12 @@
   {
     "name": "Valheim Character Vault",
     "description": "Desktop companion and save inspector for Valheim character files, with an inventory viewer, skills explorer and a deterministic Forge of Potential upgrade predictor. Built with C# / .NET 9 and Avalonia UI.",
-    "tags": ["C#", ".NET 9", "Avalonia", "Desktop"],
+    "tags": [
+      "C#",
+      ".NET 9",
+      "Avalonia",
+      "Desktop"
+    ],
     "github": "https://github.com/drewfus0/ValheimCharacterApp",
     "webapp": null,
     "download": "https://github.com/drewfus0/ValheimCharacterApp/releases"
@@ -38,14 +58,35 @@
   {
     "name": "E-Paper Smart Clock",
     "description": "Low-power desk clock and air-quality monitor on a FireBeetle ESP32-E with a 7.5\" e-paper display, temperature, humidity and TVOC/eCO2 sensors, GitHub-release OTA updates and a 3D-printable stand.",
-    "tags": ["ESP32", "E-paper", "Sensors", "3D printing"],
+    "tags": [
+      "ESP32",
+      "E-paper",
+      "Sensors",
+      "3D printing"
+    ],
     "github": "https://github.com/drewfus0/eink_clock",
     "webapp": null
   },
   {
+    "name": "Spectra 6 E-Ink Picture Frame",
+    "description": "Wi-Fi picture frame on a XIAO EE02 with a 13.3\" six-colour e-paper display. A web studio dithers your photos for the panel and sends them to the frame over Firebase, with live telemetry and guest approval.",
+    "tags": [
+      "ESP32",
+      "E-paper",
+      "Firebase",
+      "Web app"
+    ],
+    "github": "https://github.com/drewfus0/Eink_picture",
+    "webapp": "https://eink-picture.web.app"
+  },
+  {
     "name": "EPD Weather Colour",
     "description": "Weather station for an ESP32 driving a 7.3\" seven-colour e-paper display, showing current conditions, a 3-day forecast, 24-hour temperature and rain graphs, sunrise/sunset and indoor readings from a BME280.",
-    "tags": ["ESP32", "E-paper", "Weather"],
+    "tags": [
+      "ESP32",
+      "E-paper",
+      "Weather"
+    ],
     "github": "https://github.com/drewfus0/EPD-Weather-Colour",
     "webapp": null
   }
