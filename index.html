@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drewfus · Projects</title>
+  <meta name="description" content="Projects by drewfus0: ESP32 gadgets, e-paper displays, web apps and Valheim tools.">
+  <style>
+    :root {
+      --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5b6573;
+      --border: #e3e6ea; --accent: #2563eb; --accent-soft: #e8efff; --tag: #eef1f4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1216; --card: #171b21; --text: #e7eaee; --muted: #9aa4b1;
+        --border: #262c35; --accent: #6ea0ff; --accent-soft: #1c2a44; --tag: #222831;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 64px; }
+    header h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.01em; }
+    header p { margin: 0; color: var(--muted); }
+    header a { color: var(--accent); text-decoration: none; }
+    .search {
+      margin: 28px 0 20px; width: 100%; max-width: 360px; padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+      color: var(--text); font: inherit;
+    }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h2 { margin: 0; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: var(--tag); border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 7px 12px;
+      border-radius: 8px; border: 1px solid var(--border); color: var(--text);
+    }
+    .links a.primary { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .links a:hover { border-color: var(--accent); }
+    .empty { color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Projects</h1>
+      <p>Things I've built, with links to the live apps and the code on <a href="https://github.com/drewfus0">GitHub</a>.</p>
+    </header>
+    <input class="search" id="search" type="search" placeholder="Filter projects…" aria-label="Filter projects">
+    <section class="grid" id="grid"></section>
+    <footer>To add a project, add an entry to <code>projects.json</code>.</footer>
+  </main>
+  <script>
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    let projects = [];
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function card(p) {
+      const links = [];
+      if (p.webapp) links.push(`<a class="primary" href="${esc(p.webapp)}" target="_blank" rel="noopener">Open web app ↗</a>`);
+      if (p.download) links.push(`<a class="primary" href="${esc(p.download)}" target="_blank" rel="noopener">Download ↗</a>`);
+      if (p.github) links.push(`<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>`);
+      const tags = (p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+      return `<article class="card">
+        <h2>${esc(p.name)}</h2>
+        <p>${esc(p.description)}</p>
+        <div class="tags">${tags}</div>
+        <div class="links">${links.join('')}</div>
+      </article>`;
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = projects.filter(p =>
+        !q || [p.name, p.description, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
+      grid.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No projects match.</p>';
+    }
+
+    search.addEventListener('input', render);
+    fetch('projects.json')
+      .then(r => r.json())
+      .then(data => { projects = data; render(); })
+      .catch(() => { grid.innerHTML = '<p class="empty">Could not load projects.json.</p>'; });
+  </script>
+</body>
+</html>
