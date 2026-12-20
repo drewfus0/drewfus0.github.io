@@ -36,13 +36,6 @@
     "webapp": "https://valheim2.drewster.org/"
   },
   {
-    "name": "Valheim Server Web Manager",
-    "description": "Self-hosted web control panel for a Valheim dedicated server on Linux: start/stop with crash recovery, world backups, player and boss-progress tracking, Playit.gg tunnel detection and multi-user accounts.",
-    "tags": ["Python", "FastAPI", "HTMX", "Self-hosted"],
-    "github": "https://github.com/drewfus0/Valheim-dedicated-server",
-    "webapp": "https://valheim2.drewster.org/"
-  },
-  {
     "name": "Valheim Character Vault",
     "description": "Desktop companion and save inspector for Valheim character files, with an inventory viewer, skills explorer and a deterministic Forge of Potential upgrade predictor. Built with C# / .NET 9 and Avalonia UI.",
     "tags": [
